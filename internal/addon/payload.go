@@ -180,6 +180,9 @@ type GuildRank struct {
 type RosterMember struct {
 	Name      string `json:"name"` // as the game writes it, e.g. "Name-Realm"
 	RankIndex int64  `json:"rankIndex"`
+	// Addon 0.11.0+: for members who can't run the addon themselves.
+	Class *string `json:"class,omitempty"` // class file, e.g. "MAGE"
+	Level *int64  `json:"level,omitempty"`
 }
 
 func str(t luasv.Table, k string) *string {
@@ -413,7 +416,7 @@ func rostersOf(db luasv.Table) []GuildRoster {
 			name, _ := m.String("name")
 			rank, okRank := m.Int("rankIndex")
 			if name != "" && okRank {
-				r.Members = append(r.Members, RosterMember{Name: name, RankIndex: rank})
+				r.Members = append(r.Members, RosterMember{Name: name, RankIndex: rank, Class: str(m, "class"), Level: num(m, "level")})
 			}
 		}
 		out = append(out, r)

@@ -51,7 +51,7 @@ func TestGuildRosters(t *testing.T) {
 		["guildRosters"] = {
 			["Nobility"] = { ["guild"] = "Nobility", ["region"] = "EU", ["scannedAt"] = 500,
 				["ranks"] = { [0] = "Guild Master", [1] = "Officer" },
-				["members"] = { { ["name"] = "Soche-Lightbringer", ["rankIndex"] = 1 }, { ["name"] = "Boss-Person", ["rankIndex"] = 0 } } },
+				["members"] = { { ["name"] = "Soche-Lightbringer", ["rankIndex"] = 1, ["class"] = "PALADIN", ["level"] = 42 }, { ["name"] = "Boss-Person", ["rankIndex"] = 0 } } },
 		},
 	}`)
 	if err != nil {
@@ -65,7 +65,7 @@ func TestGuildRosters(t *testing.T) {
 		t.Errorf("rank index = %d", got)
 	}
 	got, _ := json.Marshal(p.GuildRosters)
-	want := `[{"guild":"Nobility","region":"EU","scannedAt":500,"ranks":[{"index":0,"name":"Guild Master"},{"index":1,"name":"Officer"}],"members":[{"name":"Soche-Lightbringer","rankIndex":1},{"name":"Boss-Person","rankIndex":0}]}]`
+	want := `[{"guild":"Nobility","region":"EU","scannedAt":500,"ranks":[{"index":0,"name":"Guild Master"},{"index":1,"name":"Officer"}],"members":[{"name":"Soche-Lightbringer","rankIndex":1,"class":"PALADIN","level":42},{"name":"Boss-Person","rankIndex":0}]}]`
 	if string(got) != want {
 		t.Errorf("got  %s\nwant %s", got, want)
 	}
